@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysicalAI Autonomous Agents Project</title>
+  <meta name="description" content="자율행동체를 위한 온디바이스 자연어 처리 고속 작업 명세 생성 기술 개발">
+  <meta property="og:title" content="PhysicalAI Autonomous Agents Project">
+  <meta property="og:description" content="프로젝트에서 공개하는 저장소 모음">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="architecture.png">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #111a2e;
+      --card: #151f36;
+      --line: #25324f;
+      --text: #e8edf7;
+      --muted: #94a3c0;
+      --accent: #5eead4;
+      --accent-2: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+                   "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- 상단 소개 영역 ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 24px 80px;
+      text-align: center;
+      background:
+        radial-gradient(900px 400px at 20% -10%, rgba(96,165,250,.25), transparent 60%),
+        radial-gradient(800px 400px at 85% 0%, rgba(94,234,212,.20), transparent 60%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 13px;
+      letter-spacing: .08em;
+      color: var(--accent);
+      border: 1px solid rgba(94,234,212,.35);
+      border-radius: 999px;
+      background: rgba(94,234,212,.08);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 56px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff 0%, var(--accent-2) 55%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      max-width: 640px;
+      margin: 20px auto 0;
+      font-size: clamp(16px, 2.2vw, 19px);
+      color: var(--muted);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 36px;
+      padding: 13px 26px;
+      font-weight: 700;
+      color: #04121f;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 12px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(96,165,250,.35); }
+
+    /* ---------- 공통 영역 ---------- */
+    main { max-width: 1100px; margin: 0 auto; padding: 72px 24px 40px; }
+    section + section { margin-top: 80px; }
+    .section-head { margin-bottom: 32px; }
+    .section-head h2 { font-size: 28px; letter-spacing: -0.01em; }
+    .section-head p { color: var(--muted); margin-top: 6px; }
+
+    /* ---------- 구조도 이미지 ---------- */
+    .figure {
+      padding: 14px;
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .figure-caption {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ---------- 저장소 목록 ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 24px;
+      background: linear-gradient(180deg, var(--card), var(--bg-soft));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(94,234,212,.55);
+      box-shadow: 0 14px 36px rgba(0,0,0,.35);
+    }
+    .tag {
+      align-self: flex-start;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--accent-2);
+      background: rgba(96,165,250,.12);
+      border-radius: 999px;
+    }
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .card p { color: var(--muted); font-size: 14px; flex: 1; }
+    .go {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .go span { display: inline-block; transition: transform .2s ease; }
+    .card:hover .go span { transform: translateX(5px); }
+
+    /* ---------- 하단 ---------- */
+    footer {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      padding: 32px 24px 56px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    footer a { color: var(--accent-2); }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 520px) {
+      .hero { padding: 72px 20px 60px; }
+      main { padding-top: 48px; }
+      .figure { padding: 8px; border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="badge">OPEN SOURCE · RESEARCH</div>
+    <h1>PhysicalAI<br>Autonomous Agents Project</h1>
+    <p class="lead">
+      피지컬 AI와 자율행동체 기술을 연구하며,
+      그 결과물을 공개 저장소로 나눕니다.
+    </p>
+    <a class="cta" href="#overview">구조 살펴보기 ↓</a>
+  </header>
+
+  <main>
+
+    <!-- 구조도 -->
+    <section id="overview">
+      <div class="section-head">
+        <h2>프로젝트 구조</h2>
+        <p>자연어 입력부터 로봇의 임무 수행까지, 각 기관이 맡은 기술이 하나로 연결됩니다.</p>
+      </div>
+      <figure class="figure">
+        <img src="architecture.png"
+             alt="자연어 입력, 작업이해(연세대), 명세생성(KIST), 종합상황 정보구축·미션 수행 요청·모니터링 및 미션관리(ETRI), 임무수행 및 모니터링 인터페이스, 에이로봇·한국컴퓨팅산업협회 로봇 라이브러리(VLA, VLM, 작업 이해 LLM, 명세 생성 LLM), 모빌린트 NPU 타깃 최적화, 자율행동체 Datalake(KAIST)로 이어지는 프로젝트 구조도"
+             width="1124" height="652">
+      </figure>
+      <p class="figure-caption">PhysicalAI Autonomous Agents Project 전체 구조도</p>
+    </section>
+
+    <!-- 저장소 목록 (역순) -->
+    <section id="repos">
+      <div class="section-head">
+        <h2>공개 저장소</h2>
+        <p>카드를 누르면 GitHub 저장소로 이동합니다.</p>
+      </div>
+
+      <!--
+        저장소를 추가하려면 아래 <a class="card"> 덩어리 하나를 복사해서
+        링크 주소(href), 이름(h3), 기관 표시(tag), 설명(p)만 바꿔 주세요.
+      -->
+      <div class="grid">
+
+        <a class="card" href="https://github.com/PhysicalAI-Autonomous-Agents-Project/etri-ondevice-llm-orchestrator">
+          <span class="tag">ETRI</span>
+          <h3>etri-ondevice-llm-orchestrator</h3>
+          <p>종합상황 정보구축, 미션 수행 요청, 모니터링 및 미션관리를 맡는 온디바이스 LLM 오케스트레이터입니다.</p>
+          <span class="go">저장소 보기 <span>→</span></span>
+        </a>
+
+        <a class="card" href="https://github.com/PhysicalAI-Autonomous-Agents-Project/yonsei-SLM-task-understanding">
+          <span class="tag">YONSEI</span>
+          <h3>yonsei-SLM-task-understanding</h3>
+          <p>자연어 입력을 이해해 작업을 파악하는 소형 언어모델 기반 작업이해 저장소입니다.</p>
+          <span class="go">저장소 보기 <span>→</span></span>
+        </a>
+
+        <a class="card" href="https://github.com/PhysicalAI-Autonomous-Agents-Project/kist-task-spec-generation">
+          <span class="tag">KIST</span>
+          <h3>kist-task-spec-generation</h3>
+          <p>이해한 작업을 로봇이 수행할 수 있는 명세로 만드는 명세생성 저장소입니다.</p>
+          <span class="go">저장소 보기 <span>→</span></span>
+        </a>
+
+        <a class="card" href="https://github.com/PhysicalAI-Autonomous-Agents-Project/airobot-humanoid-platform">
+          <span class="tag">AIROBOT</span>
+          <h3>airobot-humanoid-platform</h3>
+          <p>제조, 물류, 가사 분야에서 활용되는 휴머노이드 로봇 플랫폼 저장소입니다.</p>
+          <span class="go">저장소 보기 <span>→</span></span>
+        </a>
+
+        <a class="card" href="https://github.com/PhysicalAI-Autonomous-Agents-Project/mobilint-npu-optimization">
+          <span class="tag">MOBILINT</span>
+          <h3>mobilint-npu-optimization</h3>
+          <p>작업이해와 명세생성 LLM을 NPU에서 효율적으로 돌리기 위한 NPU 타깃 최적화 저장소입니다.</p>
+          <span class="go">저장소 보기 <span>→</span></span>
+        </a>
+
+        <a class="card" href="https://github.com/PhysicalAI-Autonomous-Agents-Project/kcia-ecosystem-standardization">
+          <span class="tag">KCIA</span>
+          <h3>kcia-ecosystem-standardization</h3>
+          <p>한국컴퓨팅산업협회와 함께 진행하는 생태계 표준화 저장소입니다.</p>
+          <span class="go">저장소 보기 <span>→</span></span>
+        </a>
+
+        <a class="card" href="https://github.com/PhysicalAI-Autonomous-Agents-Project/kaist-data-lakehouse">
+          <span class="tag">KAIST</span>
+          <h3>kaist-data-lakehouse</h3>
+          <p>자율행동체 Datalake의 세부 데이터 통합 처리 및 저장을 담당하는 저장소입니다.</p>
+          <span class="go">저장소 보기 <span>→</span></span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© PhysicalAI Autonomous Agents Project</span>
+    <a href="https://github.com/PhysicalAI-Autonomous-Agents-Project">GitHub 조직 페이지 →</a>
+  </footer>
+
+</body>
+</html>
